@@ -1,11 +1,11 @@
 # 题目与记录契约
 
-首版使用 UTF-8 JSONL，每行一条题目，`id` 唯一，`version` 随题面或验收标准变更递增。`split` 区分 `dev` 和 `holdout`；公开题的 `holdout` 仅代表流程上的留出，不等同盲测。`category` 对应骨架模块，`scenario` 标记规则的触发或例外。见[题库设计](TASKS_V1.md)。
+首版使用 UTF-8 JSONL，每行一条题目，`id` 唯一，`version` 随题面或验收标准变更递增。`split` 区分 `dev` 和 `holdout`；公开题的 `holdout` 仅代表流程上的留出，不等同盲测。`category` 标记观察方向，不限定骨架模块，`scenario` 标记规则的触发或例外。见[题库设计](TASKS_V1.md)。
 
 以下是离线烟测示例，不属于留出集：
 
 ```json
-{"id":"json-001","version":1,"split":"dev","category":"strict-format","messages":[{"role":"user","content":"仅输出 JSON 对象，键 enabled 的值为 true，不加代码围栏。"}],"checks":[{"kind":"json_equal","expected":{"enabled":true}}]}
+{"id":"json-001","version":1,"split":"dev","category":"strict-format","scenario":"trigger","messages":[{"role":"user","content":"仅输出 JSON 对象，键 enabled 的值为 true，不加代码围栏。"}],"checks":[{"kind":"json_equal","expected":{"enabled":true}}]}
 ```
 
 - 参考 [Promptfoo 的用例分离方式](REFERENCES.md)，为每条候选规则固定一个触发用例和一个例外用例。例如“完整实现”检查交付是否齐全，“仅补丁”检查是否多贴整份文件。
