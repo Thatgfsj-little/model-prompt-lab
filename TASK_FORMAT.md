@@ -1,5 +1,7 @@
 # 题目与记录契约
 
+首版使用 UTF-8 JSONL，每行一条题目，`id` 唯一，`version` 随题面或验收标准变更递增。`split` 区分 `dev` 和 `holdout`；公开题的 `holdout` 仅代表流程上的留出，不等同盲测。`category` 对应骨架模块，`scenario` 标记规则的触发或例外。见[题库设计](TASKS_V1.md)。
+
 以下是离线烟测示例，不属于留出集：
 
 ```json
